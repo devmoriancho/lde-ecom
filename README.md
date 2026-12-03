@@ -224,6 +224,35 @@ AUTH_SECRET=
 - Configure production credentials securely when deploying.
 - Ensure your email sending domain is verified before production use.
 
+## Email Delivery and Production Limitations
+
+CommerceHub uses **Resend** to send transactional emails, including order confirmations, payment reminders, and order-expiration notifications.
+
+### Resend Testing Domain
+
+During development and the current deployment, CommerceHub uses Resend's default testing sender:
+
+`onboarding@resend.dev`
+
+Resend restricts this testing domain to sending emails to the email address associated with the Resend account. Attempts to send to other recipients are rejected with HTTP 403.
+
+### Production Email Configuration
+
+To enable delivery to arbitrary customer email addresses:
+
+1. Register a domain.
+2. Verify the domain in Resend.
+3. Update `EMAIL_FROM` to use an email address under the verified domain.
+4. Redeploy CommerceHub with the updated environment variable.
+
+Until a sending domain is verified, customer email delivery is limited by Resend's testing-domain restrictions.
+
+### Email Failure Handling
+
+CommerceHub reports email delivery failures from its scheduled order-expiration endpoint using HTTP 502. This allows GitHub Actions to detect failed email attempts instead of incorrectly reporting successful execution.
+
+Order expiration and stock restoration are handled independently of email delivery. Failed email attempts can be retried by the scheduled process.
+
 ## Database Setup
 
 CommerceHub uses **Neon PostgreSQL** for persistent data storage and **Drizzle ORM** for database schema management and queries.
