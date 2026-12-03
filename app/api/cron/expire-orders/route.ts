@@ -266,14 +266,22 @@ export async function GET(request: Request) {
       }
     }
 
-    return NextResponse.json({
-      success: true,
-      message: "Order expiry check completed.",
-      checked: claimedOrders.length,
-      sent,
-      failed,
-      skipped,
-    });
+    return NextResponse.json(
+      {
+        success: failed === 0,
+        message:
+          failed === 0
+            ? "Order expiry check completed."
+            : "Order expiry check completed with email failures.",
+        checked: claimedOrders.length,
+        sent,
+        failed,
+        skipped,
+      },
+      {
+        status: failed > 0 ? 502 : 200,
+      },
+    );
   } catch (error) {
     console.error("Order expiry cron failed:", error);
 

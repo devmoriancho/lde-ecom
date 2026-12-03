@@ -127,12 +127,12 @@ export default async function AdminOrdersPage({
             Apply Filters
           </button>
 
-          <a
+          <Link
             href="/admin/orders"
             className="rounded-lg border px-5 py-2.5 font-semibold"
           >
             Clear Filters
-          </a>
+          </Link>
         </div>
       </form>
 
