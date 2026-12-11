@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+
+import { auth } from "@/auth";
+import StoreHeader from "@/components/store-header";
+
+import StoreFooter from "@/components/store-footer";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,17 +19,34 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shoply",
-  description: "Elevate your everyday shopping.",
+  title: "CommerceHub",
+  description: "Discover products you'll love at CommerceHub.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const session = await auth();
+
+  const user = session?.user
+    ? {
+        name: session.user.name,
+        role: session.user.role,
+      }
+    : null;
+
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <StoreHeader user={user} />
+        {children}
+        <StoreFooter user={user} />
+      </body>
     </html>
   );
 }

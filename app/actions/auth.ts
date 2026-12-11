@@ -87,10 +87,21 @@ export async function loginUser(
   formData: FormData,
 ): Promise<LoginState> {
   try {
+    const email = formData.get("email");
+
+    const [user] =
+      typeof email === "string"
+        ? await db
+            .select({ role: users.role })
+            .from(users)
+            .where(eq(users.email, email))
+            .limit(1)
+        : [];
+
     await signIn("credentials", {
-      email: formData.get("email"),
+      email,
       password: formData.get("password"),
-      redirectTo: "/",
+      redirectTo: user?.role === "admin" ? "/admin" : "/",
     });
 
     return {
