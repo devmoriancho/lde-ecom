@@ -36,31 +36,36 @@ export default function QuantityControls({
   }
 
   return (
-    <div className="mt-4">
-      <div className="flex items-center gap-3">
+    <div className="mt-0">
+      <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-1">
         <button
           onClick={() => changeQuantity(quantity - 1)}
           disabled={isPending || quantity <= 1}
-          className="w-10 h-10 border border-gray-300 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          aria-label="Decrease quantity"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-lg font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
         >
           −
         </button>
 
-        <span className="min-w-8 text-center font-bold text-gray-900">
+        <span className="min-w-8 text-center text-sm font-bold tabular-nums text-slate-950">
           {quantity}
         </span>
 
         <button
           onClick={() => changeQuantity(quantity + 1)}
           disabled={isPending || quantity >= stock}
-          className="w-10 h-10 border border-gray-300 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          aria-label="Increase quantity"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-lg font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-40"
         >
           +
         </button>
       </div>
 
       {message && (
-        <p role="status" className="mt-2 text-sm text-gray-600">
+        <p
+          role="status"
+          className="mt-3 max-w-xs rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs leading-5 text-slate-600"
+        >
           {message}
         </p>
       )}

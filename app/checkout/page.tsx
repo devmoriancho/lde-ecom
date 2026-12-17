@@ -33,45 +33,59 @@ export default async function CheckoutPage() {
   }, 0);
 
   return (
-    <main className="min-h-screen">
-      <section className="max-w-4xl mx-auto px-6 py-12">
-        <h1 className="text-3xl font-bold">Checkout</h1>
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700 sm:text-sm">
+            Almost there
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+            Checkout
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
+            Complete your delivery details and choose how you&apos;d like to pay.
+          </p>
+        </div>
 
-        <p className="mt-3 text-gray-600">
-          Complete your order by selecting your preferred payment method.
-        </p>
-        <div className="mt-8 rounded-2xl border border-gray-200 p-6 shadow-sm">
-          <h2 className="text-xl font-bold">Order Summary</h2>
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,0.75fr)] lg:gap-8">
+          <CheckoutForm />
 
-          <div className="mt-6 space-y-4">
-            {items.map((item) => (
-              <div
-                key={item.id}
-                className="flex justify-between gap-4 border-b pb-4"
-              >
-                <div>
-                  <p className="font-semibold">{item.name}</p>
-                  <p className="text-sm text-gray-500">
-                    Quantity: {item.quantity}
+          <aside className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
+            <h2 className="text-xl font-bold text-slate-950">Order Summary</h2>
+
+            <div className="mt-5 max-h-80 space-y-4 overflow-y-auto pr-1">
+              {items.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex justify-between gap-4 border-b border-slate-100 pb-4 last:border-0 last:pb-0"
+                >
+                  <div className="min-w-0">
+                    <p className="break-words text-sm font-semibold text-slate-900">
+                      {item.name}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      Quantity: {item.quantity}
+                    </p>
+                  </div>
+
+                  <p className="shrink-0 text-sm font-semibold tabular-nums text-slate-900">
+                    KSh {(Number(item.price) * item.quantity).toFixed(2)}
                   </p>
                 </div>
+              ))}
+            </div>
 
-                <p className="font-semibold">
-                  KSh {(Number(item.price) * item.quantity).toFixed(2)}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 flex justify-between border-t pt-4">
-            <span className="text-lg font-bold">Total</span>
-
-            <span className="text-xl font-bold">
-              KSh {cartTotal.toFixed(2)}
-            </span>
-          </div>
+            <div className="mt-5 flex justify-between gap-4 border-t border-slate-200 pt-4">
+              <span className="text-base font-bold text-slate-950">Total</span>
+              <span className="text-xl font-bold tabular-nums text-slate-950">
+                KSh {cartTotal.toFixed(2)}
+              </span>
+            </div>
+            <p className="mt-3 text-xs leading-5 text-slate-500">
+              Shipping is calculated at checkout.
+            </p>
+          </aside>
         </div>
-        <CheckoutForm />
       </section>
     </main>
   );

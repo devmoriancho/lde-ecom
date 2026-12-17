@@ -60,8 +60,11 @@ export default function OrderStatusForm({
   }
 
   return (
-    <div className="mt-5 space-y-3 border-t pt-5">
-      <label htmlFor="order-status" className="block font-semibold">
+    <div className="mt-5 space-y-3 border-t border-slate-100 pt-5">
+      <label
+        htmlFor="order-status"
+        className="block text-sm font-semibold text-slate-700"
+      >
         Update Order Status
       </label>
 
@@ -70,7 +73,7 @@ export default function OrderStatusForm({
         value={status}
         onChange={(event) => setStatus(event.target.value as OrderStatus)}
         disabled={isSubmitting}
-        className="w-full rounded-lg border p-3"
+        className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 disabled:cursor-not-allowed disabled:bg-slate-50"
       >
         {availableStatuses.map((availableStatus) => (
           <option key={availableStatus} value={availableStatus}>
@@ -83,13 +86,16 @@ export default function OrderStatusForm({
         type="button"
         onClick={handleSubmit}
         disabled={isSubmitting || status === currentStatus}
-        className="rounded-lg bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500"
       >
         {isSubmitting ? "Updating..." : "Save Status"}
       </button>
 
       {message && (
-        <p className="text-sm font-medium" role="status">
+        <p
+          className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700"
+          role="status"
+        >
           {message}
         </p>
       )}

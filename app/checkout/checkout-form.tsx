@@ -63,38 +63,46 @@ export default function CheckoutForm() {
   }
 
   return (
-    <div>
-      <PaymentMethodSelector onChange={setPaymentMethod} />
+    <div className="space-y-6">
       <DeliveryForm onChange={setDeliveryDetails} />
-      <div className="mt-6 rounded-xl bg-gray-50 p-4">
-        <h3 className="font-bold">Delivery Details Preview</h3>
+      <PaymentMethodSelector onChange={setPaymentMethod} />
 
-        <pre className="mt-3 whitespace-pre-wrap text-sm text-gray-600">
-          {JSON.stringify(deliveryDetails, null, 2)}
-        </pre>
-      </div>
-
-      <div className="mt-6">
-        <p className="text-sm text-gray-600 mb-4">
-          Selected payment method: {paymentMethod}
-        </p>
-
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
         <button
           type="button"
           onClick={handleCheckout}
           disabled={isSubmitting}
-          className="w-full rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:shadow-none sm:text-base"
         >
           {isSubmitting ? "Processing..." : "Place Order"}
         </button>
 
-        {message && <p className="mt-4 text-sm font-medium">{message}</p>}
-
-        {Object.entries(errors).map(([field, messages]) => (
-          <p key={field} className="mt-2 text-sm text-red-600">
-            {field}: {messages?.join(", ")}
+        {message && (
+          <p
+            role="status"
+            className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700"
+          >
+            {message}
           </p>
-        ))}
+        )}
+
+        {Object.keys(errors).length > 0 && (
+          <div
+            role="alert"
+            className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3"
+          >
+            <p className="text-sm font-semibold text-red-800">
+              Please check the following details:
+            </p>
+            <ul className="mt-2 space-y-1">
+              {Object.entries(errors).map(([field, messages]) => (
+                <li key={field} className="text-sm leading-5 text-red-700">
+                  {field}: {messages?.join(", ")}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   );

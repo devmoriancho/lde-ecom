@@ -21,6 +21,7 @@ export default function DeleteProductButton({
   return (
     <form
       action={formAction}
+      className="flex flex-col items-start"
       onSubmit={(event) => {
         const confirmed = window.confirm(
           "Are you sure you want to delete this product?",
@@ -36,17 +37,18 @@ export default function DeleteProductButton({
       <button
         type="submit"
         disabled={isPending}
-        className="mt-4 bg-red-600 text-white px-4 py-2 rounded disabled:opacity-50"
+        className="rounded-lg border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isPending ? "Deleting..." : "Delete Product"}
       </button>
 
       {state.message && (
         <p
+          role="status"
           className={
             state.success
-              ? "text-green-600 text-sm mt-2"
-              : "text-red-600 text-sm mt-2"
+              ? "mt-2 text-sm text-emerald-700"
+              : "mt-2 text-sm text-red-700"
           }
         >
           {state.message}

@@ -19,43 +19,85 @@ export default function PaymentMethodSelector({
   }
 
   return (
-    <div className="mt-8 rounded-2xl border border-gray-200 p-6 shadow-sm">
-      <h2 className="text-xl font-bold">Payment Method</h2>
+    <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+      <h2 className="text-xl font-bold text-slate-950">Payment Method</h2>
 
       <div className="mt-5 space-y-4">
-        <label className="flex items-center gap-3 cursor-pointer">
+        <label
+          className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+            selectedMethod === "mpesa"
+              ? "border-blue-300 bg-blue-50/70 ring-1 ring-blue-500/20"
+              : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+          }`}
+        >
           <input
             type="radio"
             name="paymentMethod"
             value="mpesa"
             checked={selectedMethod === "mpesa"}
             onChange={() => handleChange("mpesa")}
+            className="mt-1 h-4 w-4 accent-blue-600"
           />
-          <span>M-PESA</span>
+          <span>
+            <span className="block text-sm font-semibold text-slate-900">
+              M-PESA
+            </span>
+            <span className="mt-1 block text-xs leading-5 text-slate-500">
+              Pay using mobile money.
+            </span>
+          </span>
         </label>
 
-        <label className="flex items-center gap-3 cursor-pointer">
+        <label
+          className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+            selectedMethod === "stripe"
+              ? "border-blue-300 bg-blue-50/70 ring-1 ring-blue-500/20"
+              : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+          }`}
+        >
           <input
             type="radio"
             name="paymentMethod"
             value="stripe"
             checked={selectedMethod === "stripe"}
             onChange={() => handleChange("stripe")}
+            className="mt-1 h-4 w-4 accent-blue-600"
           />
-          <span>Stripe (Card Payment)</span>
+          <span>
+            <span className="block text-sm font-semibold text-slate-900">
+              Card payment
+            </span>
+            <span className="mt-1 block text-xs leading-5 text-slate-500">
+              Pay securely by card through Stripe.
+            </span>
+          </span>
         </label>
 
-        <label className="flex items-center gap-3 cursor-pointer">
+        <label
+          className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
+            selectedMethod === "cash_on_delivery"
+              ? "border-blue-300 bg-blue-50/70 ring-1 ring-blue-500/20"
+              : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+          }`}
+        >
           <input
             type="radio"
             name="paymentMethod"
             value="cash_on_delivery"
             checked={selectedMethod === "cash_on_delivery"}
             onChange={() => handleChange("cash_on_delivery")}
+            className="mt-1 h-4 w-4 accent-blue-600"
           />
-          <span>Cash on Delivery</span>
+          <span>
+            <span className="block text-sm font-semibold text-slate-900">
+              Cash on Delivery
+            </span>
+            <span className="mt-1 block text-xs leading-5 text-slate-500">
+              Pay when your order arrives.
+            </span>
+          </span>
         </label>
       </div>
-    </div>
+    </section>
   );
 }

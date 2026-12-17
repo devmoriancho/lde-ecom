@@ -32,34 +32,41 @@ export default async function CartPage() {
   }, 0);
 
   return (
-    <main className="min-h-screen">
-      <section className="max-w-7xl mx-auto px-6 py-12">
-        <h1 className="text-3xl font-bold mb-8">Shopping Cart</h1>
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700 sm:text-sm">
+            Your selections
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+            Shopping Cart
+          </h1>
+        </div>
 
         {items.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-gray-300 p-12 text-center">
-            <h2 className="text-2xl font-bold text-gray-900">
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-sm sm:px-12 sm:py-20">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
               Your cart is empty
             </h2>
 
-            <p className="mt-3 text-gray-500">
+            <p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base">
               You haven&apos;t added any products to your cart yet.
             </p>
 
             <Link
               href="/products"
-              className="inline-block mt-6 rounded-xl bg-gray-900 px-6 py-3 font-semibold text-white hover:bg-gray-700 transition-colors"
+              className="mt-6 inline-flex rounded-xl bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:text-base"
             >
               Continue Shopping
             </Link>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            <div className="lg:col-span-2 space-y-6">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3 lg:gap-8">
+            <div className="space-y-4 lg:col-span-2 lg:space-y-5">
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex flex-col sm:flex-row gap-6 border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow bg-white"
+                  className="flex flex-col gap-5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:items-start sm:gap-6 sm:p-5"
                 >
                   {item.image ? (
                     <Image
@@ -67,51 +74,67 @@ export default async function CartPage() {
                       alt={item.name}
                       width={160}
                       height={160}
-                      className="w-40 h-40 object-contain rounded-xl bg-gray-50 p-3"
+                      className="h-32 w-full rounded-xl bg-gradient-to-br from-slate-50 to-blue-50/50 p-3 object-contain sm:h-36 sm:w-36 sm:shrink-0"
                     />
                   ) : (
-                    <div className="w-40 h-40 bg-gray-100 flex items-center justify-center">
-                      No image
+                    <div className="flex h-32 w-full items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 text-sm font-medium text-slate-400 sm:h-36 sm:w-36 sm:shrink-0">
+                      Image unavailable
                     </div>
                   )}
 
-                  <div>
-                    <h2 className="text-xl font-bold text-gray-900">
-                      {item.name}
-                    </h2>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <h2 className="min-w-0 flex-1 text-lg font-bold leading-snug text-slate-900 sm:text-xl">
+                        {item.name}
+                      </h2>
+                      <p className="shrink-0 text-base font-bold text-slate-950">
+                        KSh {item.price}
+                      </p>
+                    </div>
 
-                    <p className="mt-2">Price: KSh {item.price}</p>
+                    <p className="mt-2 text-sm text-slate-500">
+                      {item.stock} available
+                    </p>
 
-                    <QuantityControls
-                      cartItemId={item.id}
-                      quantity={item.quantity}
-                      stock={item.stock}
-                    />
+                    <div className="mt-4 flex flex-wrap items-end justify-between gap-4 border-t border-slate-100 pt-4">
+                      <div>
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                          Quantity
+                        </p>
+                        <QuantityControls
+                          cartItemId={item.id}
+                          quantity={item.quantity}
+                          stock={item.stock}
+                        />
+                      </div>
 
-                    <RemoveCartItem cartItemId={item.id} />
+                      <RemoveCartItem cartItemId={item.id} />
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
 
-            <aside className="border rounded-xl p-6 shadow-sm">
-              <h2 className="text-xl font-bold text-gray-900">Order Summary</h2>
+            <aside className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-24">
+              <h2 className="text-xl font-bold text-slate-950">Order Summary</h2>
 
               <div className="mt-6 space-y-4">
-                <div className="flex justify-between text-gray-600">
+                <div className="flex justify-between gap-4 text-sm text-slate-600">
                   <span>Subtotal</span>
-                  <span>KSh {cartTotal.toFixed(2)}</span>
+                  <span className="font-medium text-slate-900">
+                    KSh {cartTotal.toFixed(2)}
+                  </span>
                 </div>
 
-                <div className="flex justify-between text-gray-600">
+                <div className="flex justify-between gap-4 text-sm text-slate-600">
                   <span>Shipping</span>
-                  <span>Calculated at checkout</span>
+                  <span className="text-right">Calculated at checkout</span>
                 </div>
 
-                <div className="border-t pt-4 flex justify-between items-center">
-                  <span className="text-lg font-bold text-gray-900">Total</span>
+                <div className="flex items-center justify-between gap-4 border-t border-slate-200 pt-4">
+                  <span className="text-lg font-bold text-slate-950">Total</span>
 
-                  <span className="text-2xl font-bold text-gray-900">
+                  <span className="text-2xl font-bold tracking-tight text-slate-950">
                     KSh {cartTotal.toFixed(2)}
                   </span>
                 </div>
@@ -119,7 +142,7 @@ export default async function CartPage() {
 
               <Link
                 href="/checkout"
-                className="mt-6 block w-full rounded-xl bg-gray-900 px-5 py-3 text-center font-semibold text-white hover:bg-gray-700 transition-colors"
+                className="mt-6 block w-full rounded-xl bg-blue-600 px-5 py-3.5 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:text-base"
               >
                 Proceed to Checkout
               </Link>
